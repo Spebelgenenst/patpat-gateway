@@ -202,5 +202,11 @@ public class NeoForgeClientModLoader implements IClientModLoader {
 		^///?}
 	}
 
+	@Override
+	public boolean canSendPacketToServer(PatPatPacketType<?> type) {
+		ClientPacketListener connection = Minecraft.getInstance().getConnection();
+		return connection != null && connection.hasChannel(type.getId());
+	}
+
 }
 *///?}

@@ -7,6 +7,7 @@ import com.mojang.brigadier.builder.*;
 import lombok.experimental.ExtensionMethod;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.lopymine.patpat.client.PatPatClient;
+import net.lopymine.patpat.client.command.gateway.PatPatClientGatewayCommand;
 import net.lopymine.patpat.client.command.ignore.PatPatClientIgnoreCommand;
 import net.lopymine.patpat.client.command.info.PatPatClientInfoCommand;
 import net.lopymine.patpat.client.command.list.PatPatClientListCommand;
@@ -32,6 +33,7 @@ public class PatPatClientCommandManager {
 					.then(PatPatClientModEnableCommand.getOn())
 					.then(PatPatClientInfoCommand.get())
 					.then(PatPatClientIgnoreCommand.get())
+					.then(PatPatClientGatewayCommand.get())
 			);
 		});
 	}

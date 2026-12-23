@@ -172,6 +172,14 @@ public class ClothConfigBridge {
 				toggleBuilder.setTooltip(description.getText());
 			}
 			return toggleBuilder.build();
+		} else if (option instanceof StringOption stringOption) {
+			StringFieldBuilder fieldBuilder = entryBuilder.startStrField(option.getName(), stringOption.getGetter().get())
+					.setDefaultValue(stringOption.getDefaultValue())
+					.setSaveConsumer(stringOption.getSetter());
+			if (description != null) {
+				fieldBuilder.setTooltip(description.getText());
+			}
+			return fieldBuilder.build();
 		} else if (option instanceof EnumOption<?> enumOption) {
 			return getEnumListEntry(option, entryBuilder, enumOption, description);
 		}

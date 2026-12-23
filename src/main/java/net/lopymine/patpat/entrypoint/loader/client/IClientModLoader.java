@@ -34,6 +34,8 @@ public interface IClientModLoader {
 
 	void sendPacketToServer(BasePatPatPacket<?> packet);
 
+	boolean canSendPacketToServer(PatPatPacketType<?> type);
+
 	interface ClientPacketRegister {
 
 		<P extends BasePatPatPacket<P>> void register(PatPatPacketType<P> type, PatPatClientPacketHandler<P> handler);

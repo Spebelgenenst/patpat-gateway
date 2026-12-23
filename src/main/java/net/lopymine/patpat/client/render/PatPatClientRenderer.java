@@ -7,6 +7,7 @@ import lombok.experimental.ExtensionMethod;
 import net.lopymine.patpat.client.config.*;
 import net.lopymine.patpat.client.config.resourcepack.*;
 import net.lopymine.patpat.client.config.sub.PatPatClientVisualConfig;
+import net.lopymine.patpat.client.gateway.PatPatClientGatewayManager;
 import net.lopymine.patpat.client.manager.PatPatClientManager;
 import net.lopymine.patpat.client.packet.*;
 import net.lopymine.patpat.client.render.feature.*;
@@ -75,7 +76,13 @@ public class PatPatClientRenderer {
 				LivingEntity pattedEntity = packet.pattedEntity();
 				PlayerConfig playerConfig = packet.playerConfig();
 
-				ClientMultiLoader.getInstance().sendPacketToServer(PatPatClientPacketManager.getPatPacket(pattedEntity));
+				boolean gatewayActive = PatPatClientGatewayManager.isActive();
+				if (gatewayActive) {
+					// The server doesn't know PatPat, so it must not receive anything from us
+					PatPatClientGatewayManager.sendPat(pattedEntity, player);
+				} else {
+					ClientMultiLoader.getInstance().sendPacketToServer(PatPatClientPacketManager.getPatPacket(pattedEntity));
+				}
 				PatEntity patEntity = PatPatClientManager.pat(pattedEntity, playerConfig);
 
 				PatPatClientStatsConfig statsConfig = PatPatClientStatsConfig.getInstance();
@@ -99,7 +106,9 @@ public class PatPatClientRenderer {
 
 				ReplayModCompat.onPat(pattedEntity.getId(), player.getId());
 				FlashbackCompat.onPat(pattedEntity.getId(), player.getId());
-				PatPatClientProxLibPacketManager.onPat(pattedEntity.getId());
+				if (!gatewayActive) {
+					PatPatClientProxLibPacketManager.onPat(pattedEntity.getId());
+				}
 
 				if (config.getSoundsConfig().isSoundsEnabled()) {
 					PatPatClientSoundManager.playSound(patEntity, player, config.getSoundsConfig().getSoundsVolume());

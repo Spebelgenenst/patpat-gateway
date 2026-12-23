@@ -100,6 +100,8 @@ public class YACLBridge {
 			addNumberOption(builder, numberOption);
 		} else if (option instanceof BooleanOption) {
 			builder.controller(opt -> (ControllerBuilder<T>) BooleanControllerBuilder.create((Option<Boolean>) opt).coloured(true));
+		} else if (option instanceof StringOption) {
+			builder.controller(opt -> (ControllerBuilder<T>) StringControllerBuilder.create((Option<String>) opt));
 		} else if (option instanceof EnumOption enumOption) {
 			((Option.Builder<? extends Enum>) builder).controller(opt -> EnumControllerBuilder.create(opt)
 					.enumClass(enumOption.getEnumClass())

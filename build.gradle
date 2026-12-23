@@ -117,11 +117,6 @@ stonecutter.filters.exclude("**/*.accesswidener")
 stonecutter.filters.exclude("**/*.cfg")
 stonecutter.filters.exclude("**/*.classTweaker")
 
-// TODO: Сделать, чтобы таска один раз запускалась, а не на каждую версию
-tasks.register("submodulesUpdate", Exec) {
-	commandLine = ["git", "submodule", "update", "--init", "--force", "--remote"]
-}
-
 jar {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

@@ -135,6 +135,13 @@ public class PatPatClientPacketManager {
 		LOGGER.debug("Packet handled! Packet Data: {}", patPacket.toString());
 	}
 
+	/** Returns true if the server has the PatPat mod or plugin. */
+	public static boolean isSupportedByServer() {
+		return getCurrentPatPatServerPacketVersion().isGreaterOrEqualThan(Version.PACKET_V2_VERSION)
+				|| ClientMultiLoader.getInstance().canSendPacketToServer(PatEntityC2SPacketV2.TYPE)
+				|| ClientMultiLoader.getInstance().canSendPacketToServer(PatEntityC2SPacket.TYPE);
+	}
+
 	public static boolean isBlocked(UUID playerUuid) {
 		PlayerSocialManager socialManager = Minecraft.getInstance().getPlayerSocialManager();
 

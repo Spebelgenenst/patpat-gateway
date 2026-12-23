@@ -116,6 +116,11 @@ public class FabricClientModLoader implements IClientModLoader {
 		}
 	}
 
+	@Override
+	public boolean canSendPacketToServer(PatPatPacketType<?> type) {
+		return ClientPlayNetworking.canSend(type.getPacketId());
+	}
+
 }
 
 //?}

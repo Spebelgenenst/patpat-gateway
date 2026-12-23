@@ -27,6 +27,7 @@ public class PatPatClientConfig {
 			option("visual", PatPatClientVisualConfig.getNewInstance(), PatPatClientVisualConfig.CODEC, PatPatClientConfig::getVisualConfig),
 			option("multiplayer", PatPatClientMultiplayerConfig.getNewInstance(), PatPatClientMultiplayerConfig.CODEC, PatPatClientConfig::getMultiPlayerConfig),
 			option("proximityPackets", PatPatClientProximityPacketsConfig.getNewInstance(), PatPatClientProximityPacketsConfig.CODEC, PatPatClientConfig::getProximityPacketsConfig),
+			option("gateway", PatPatClientGatewayConfig.getNewInstance(), PatPatClientGatewayConfig.CODEC, PatPatClientConfig::getGatewayConfig),
 			option("fun", PatPatClientFunConfig.getNewInstance(), PatPatClientFunConfig.CODEC, PatPatClientConfig::getFunConfig)
 	).apply(inst, PatPatClientConfig::new));
 
@@ -42,6 +43,7 @@ public class PatPatClientConfig {
 	private PatPatClientVisualConfig visualConfig;
 	private PatPatClientMultiplayerConfig multiPlayerConfig;
 	private PatPatClientProximityPacketsConfig proximityPacketsConfig;
+	private PatPatClientGatewayConfig gatewayConfig;
 	private PatPatClientFunConfig funConfig;
 
 	public static PatPatClientConfig getInstance() {

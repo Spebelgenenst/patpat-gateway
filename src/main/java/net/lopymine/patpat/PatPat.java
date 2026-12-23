@@ -15,7 +15,7 @@ public class PatPat {
 	public static final String MOD_ID = /*$ mod_id*/ "patpat";
 	public static final String SERVER_CONFIG_VERSION = /*$ server_config_version*/ "1.0.0";
 
-	public static final String ISSUE_LINK = "https://github.com/LopyMine/" + MOD_ID + "/issues";
+	public static final String ISSUE_LINK = "https://github.com/Spebelgenenst/patpat-gateway/issues";
 
 	public static final PatLogger LOGGER = new PatLogger(MOD_NAME);
 

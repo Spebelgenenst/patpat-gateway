@@ -4,6 +4,7 @@ import java.util.*;
 import net.lopymine.patpat.client.command.PatPatClientCommandManager;
 import net.lopymine.patpat.client.config.PatPatClientStatsConfig;
 import net.lopymine.patpat.client.event.PatPatClientPlayerEvents;
+import net.lopymine.patpat.client.gateway.PatPatClientGatewayManager;
 import net.lopymine.patpat.client.keybinding.PatPatClientKeybindingManager;
 import net.lopymine.patpat.client.packet.*;
 import net.lopymine.patpat.client.render.PatPatClientRenderer;
@@ -31,6 +32,7 @@ public class PatPatClient {
 		PatPatClientProxLibManager.register();
 		PatPatClientProxLibPacketRateLimitManager.register();
 		PatPatClientProxLibPacketManager.register();
+		PatPatClientGatewayManager.register();
 		PatPatClientRenderer.register();
 		PatPatClientKeybindingManager.register();
 		PatPatClientStatsConfig.registerSaveHooks();

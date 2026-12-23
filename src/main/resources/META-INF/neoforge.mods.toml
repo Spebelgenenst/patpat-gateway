@@ -1,5 +1,5 @@
 license = "${mod_license}"
-issueTrackerURL = "https://github.com/LopyMine/${mod_id}"
+issueTrackerURL = "https://github.com/Spebelgenenst/patpat-gateway/issues"
 modLoader="javafml"
 loaderVersion="[1,)"
 
@@ -8,7 +8,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 side="${neoforge_trick_side}"
-displayURL = "https://modrinth.com/mod/${mod_id}"
+displayURL = "https://github.com/Spebelgenenst/patpat-gateway"
 ${icon_path_neoforge_thing} "icon/icon.png"
 credits = '''
 

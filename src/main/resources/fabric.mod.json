@@ -8,9 +8,9 @@
 		"${mod_authors}"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/${mod_id}",
-		"sources": "https://github.com/${github_mod_author}/${mod_id}",
-		"issues": "https://github.com/${github_mod_author}/${mod_id}/issues"
+		"homepage": "https://github.com/Spebelgenenst/patpat-gateway",
+		"sources": "https://github.com/Spebelgenenst/patpat-gateway",
+		"issues": "https://github.com/Spebelgenenst/patpat-gateway/issues"
 	},
 	"license": "${mod_license}",
 	"icon": "icon/icon.png",
@@ -69,7 +69,7 @@
 				"Weblate": "https://weblate.nik51.name/projects/${mod_id}"
 			},
 
-			"update_checker": true
+			"update_checker": false
 		}
 	}
 }
