@@ -1,0 +1,18 @@
+{
+	"required": true,
+	"package": "net.lopymine.patpat.mixin.controlling",
+	"refmap": "${mod_id}.refmap.json",
+	"plugin": "net.lopymine.patpat.compat.controlling.ControllingCompatPlugin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [
+	],
+	"client": [
+		//? controlling {
+		"IPlatformHelperMixin",
+		"NewKeyEntryMixin"
+		//?}
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

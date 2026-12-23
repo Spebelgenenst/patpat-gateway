@@ -1,0 +1,53 @@
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/LopyMine/${mod_id}"
+modLoader="javafml"
+loaderVersion="[1,)"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+side="${neoforge_trick_side}"
+displayURL = "https://modrinth.com/mod/${mod_id}"
+${icon_path_neoforge_thing} "icon/icon.png"
+credits = '''
+
+Translators:
+    BleoK #1: Беларуская (Беларусь) (100%),
+    Nuts: Español (España) (100%),
+    alinco8: 日本語 (日本) (100%),
+    xo, ksawery gołębiowski: Polski (Polska) (100%),
+    Mia: Slovenčina (Slovensko) (100%),
+    MrLemonHog: Українська (Україна) (100%),
+    Baymaxawa: 简体中文 (中国大陆) (100%),
+    TastyPommesLul, Clemens Kaljumäe, Clemens Schmidt: Deutsch (Deutschland) (98%),
+    Fulibagi: Magyar (Magyarország) (64%),
+    gingermat: Italiano (Italia) (46%),
+    Abc's Noob: Tiếng Việt (Việt Nam) (44%),
+    승수: 한국어 (대한민국) (41%),
+    Léa: Fränggisch (Franggn) (30%),
+    Matt TCL: Français (France) (28%),
+    HectorG22: Português (Brasil) (23%),
+    Fiyur: Türkçe (Türkiye) (23%),
+    Valdemras “a game” Chacha: Lietuvių (Lietuva) (21%),
+    Daniel: Română (România) (21%),
+    Julian Garcia: Español (México) (1%)
+'''
+authors = "${mod_authors}"
+description = '''${mod_description}'''
+
+${neoforge_trick_mixin_configs}
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"

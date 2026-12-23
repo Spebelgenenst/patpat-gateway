@@ -1,0 +1,143 @@
+import net.lopymine.utils.MossyUtils
+
+plugins {
+	id "net.lopymine.mossy-plugin-core" version "$mossy_plugin_version"
+}
+
+mossyDependencies {
+	minecraft = stonecutter.current.project.substring(stonecutter.current.project.indexOf("-") + 1)
+	lombok = prop("base.lombok_version")
+
+	fabricApi = prop("build.fabric_api")
+	fabricLoader = prop("build.fabric_loader")
+
+	neoForge = prop("build.neoforge")
+	parchment = prop("build.parchment")
+
+	additional {
+		override("mossyCompileOnly", "flashback")
+		override("mossyCompileOnly", "replaymod")
+		override("mossyCompileOnly", "iris")
+		override("mossyCompileOnly", "sodium")
+		override("mossyCompileOnly", "controlling")
+		override("mossyCompileOnly", "searchables")
+		override("mossyCompileOnly", "cloth-config")
+		override("mossyCompileOnly", "geckolib")
+
+		// remove when proxlib gets updated
+		if (sc.current.parsed.matches(">=26.2")) {
+			override("mossyCompileOnly", "proxlib")
+		}
+
+		disable("fabric-permissions-api")
+	}
+}
+
+def fabric = sc.current.project.contains("fabric")
+
+repositories {
+	maven {
+		name = "Sinytra"
+		url = "https://maven.su5ed.dev/releases"
+	}
+}
+
+dependencies {
+	if (fabric) {
+		def fpa = prop("build.fabric-permissions-api")
+		if (fpa != "unknown") {
+			mossyInclude(mossyImplementation("me.lucko:fabric-permissions-api:${fpa}")){
+				exclude(group: "net.fabricmc.fabric-api")
+			}
+		}
+
+		testImplementation("net.fabricmc:fabric-loader-junit:${prop("build.fabric_loader")}")
+	}
+}
+
+test {
+	failOnNoDiscoveredTests = false
+}
+
+if (fabric) {
+	test {
+		useJUnitPlatform()
+	}
+
+	//loom.runConfigs.configureEach { config ->
+	//	if (config.getRuntimeEnvironment().get() == "client") {
+	//		config.vmArg("-Dpatpat.debug=true")
+	//	}
+	//}
+
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = "patpat-mod-test-${project.name}"
+			enableGameTests = true // Default is true
+			enableClientGameTests = true // Default is true
+			eula = true // By setting this to true, you agree to the Minecraft EULA.
+		}
+	}
+
+	tasks.named("runClientGameTest", JavaExec) {
+		jvmArgs "-ea"
+	}
+
+	configurations.configureEach {
+		resolutionStrategy {
+			force("net.fabricmc:fabric-loader:${prop("build.fabric_loader")}")
+		}
+	}
+}
+
+stonecutter {
+	var buildTime = (int) (System.currentTimeMillis() / 10000) - 174611089
+	var buildCodeTime = String.format("%07x", buildTime & 0xFFFFFFF)
+
+	swaps["build_code_time"] = "\"${buildCodeTime}\";".toString()
+	dependencies["yacl"] = MossyUtils.substringBefore(prop("dep.yacl"), "+")
+
+	replacements.string(current.parsed >= "1.12.2") {
+		replace("sound.location()", "sound.location()")
+	}
+
+	replacements.string(current.parsed >= "26.4") {
+		replace("commands.SharedSuggestionProvider", "commands.suggestions.SuggestionContext")
+		replace("SharedSuggestionProvider", "SuggestionContext")
+
+		replace("com.mojang.brigadier.arguments.StringArgumentType", "net.minecraft.commands.arguments.StringArgument")
+		replace("StringArgumentType", "StringArgument")
+		replace("com.mojang.brigadier.arguments.IntegerArgumentType", "net.minecraft.commands.arguments.IntegerArgument")
+		replace("IntegerArgumentType", "IntegerArgument")
+	}
+}
+
+stonecutter.filters.exclude("**/*.accesswidener")
+stonecutter.filters.exclude("**/*.cfg")
+stonecutter.filters.exclude("**/*.classTweaker")
+
+// TODO: Сделать, чтобы таска один раз запускалась, а не на каждую версию
+tasks.register("submodulesUpdate", Exec) {
+	commandLine = ["git", "submodule", "update", "--init", "--force", "--remote"]
+}
+
+jar {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+processResources {
+	from("../../patpat-languages-files/lang") {
+		into "assets/${prop("data.mod_id")}/lang/"
+		eachFile { file ->
+			if (!file.isDirectory()) {
+				// Client requires lang files in lower case
+				file.name = file.name.toLowerCase()
+			}
+		}
+	}
+}
+
+String prop(String key) {
+	return findProperty(key).toString()
+}
