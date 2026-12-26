@@ -1,0 +1,3 @@
+- Updated to 26.4 drop
+- Fixed bug where server incorrectly reported the “whoPatted” value
+- Fixed bug with packets on NeoForge

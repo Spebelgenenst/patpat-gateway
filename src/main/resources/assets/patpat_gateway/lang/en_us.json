@@ -1,0 +1,27 @@
+{
+	"patpat.command.gateway.status.not_configured": "Gateway isn't set up, use /patpat-client gateway set <address> [<password>]",
+	"patpat.command.gateway.status.disabled": "Gateway is disabled",
+	"patpat.command.gateway.status.invalid_address": "Gateway address is invalid",
+	"patpat.command.gateway.status.not_in_multiplayer": "Gateway is ready, it connects when you join a multiplayer server",
+	"patpat.command.gateway.status.not_needed": "This server has PatPat installed, gateway isn't needed here",
+	"patpat.command.gateway.status.connecting": "Connecting to the gateway...",
+	"patpat.command.gateway.status.connected": "Connected to the gateway",
+	"patpat.command.gateway.status.reconnecting": "Gateway isn't reachable, trying again soon",
+	"patpat.command.gateway.status.refused": "Gateway refused the connection",
+	"patpat.command.gateway.problem": "Reason: {0}",
+	"patpat.command.gateway.players": "Online ({0}): {1}",
+	"patpat.command.gateway.refused": "Gateway refused the connection: {0}",
+	"patpat.command.gateway.on": "Gateway enabled",
+	"patpat.command.gateway.off": "Gateway disabled",
+	"patpat.command.gateway.set.success": "Gateway set to {0}, check it with /patpat-client gateway",
+	"patpat.command.gateway.set.invalid": "{0} is not a valid address, use for example example.com:25580 or wss://example.com",
+
+	"patpat.modmenu.group.gateway.name": "Gateway",
+	"patpat.modmenu.group.gateway.description": "Exchanges pats with your friends through your own gateway, so that you can see them on servers without the PatPat mod or plugin, for example on Hypixel.",
+	"patpat.modmenu.option.gateway_enabled.name": "Enable Gateway",
+	"patpat.modmenu.option.gateway_enabled.description": "Connect to the gateway on servers without the PatPat mod or plugin.",
+	"patpat.modmenu.option.gateway_address.name": "Address",
+	"patpat.modmenu.option.gateway_address.description": "Address of the gateway, for example:\n\nexample.com\nexample.com:25580\nwss://example.com",
+	"patpat.modmenu.option.gateway_password.name": "Password",
+	"patpat.modmenu.option.gateway_password.description": "Password of the gateway, ask the person who hosts it. Leave it empty if there is none."
+}

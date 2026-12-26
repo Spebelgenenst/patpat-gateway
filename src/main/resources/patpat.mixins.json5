@@ -1,0 +1,37 @@
+{
+	"required": true,
+	"package": "net.lopymine.patpat.mixin",
+	"refmap": "${mod_id}.refmap.json",
+	"compatibilityLevel": "JAVA_${java}",
+	"plugin": "net.lopymine.patpat.compat.PatPatMixinConfigPlugin",
+	"mixins": [],
+	"client": [
+		"EntityRendererMixin",
+		"LivingEntityRendererMixin",
+		"EntityRenderStateMixin",
+		"MinecraftClientMixin",
+		"CameraMixin",
+		"AbstractClientPlayerEntityMixin",
+		"KeyEntryMixin",
+		"KeybindingMixin",
+		"ParentElementMixin",
+		"KeyBindsScreenMixin",
+        "KeyBindsScreenAccessor",
+
+		//? if fabric {
+		"ModMenuMixin",
+		//?}
+
+		"LocalPlayerMixin",
+		"LevelRendererMixin",
+		"FeatureRenderDispatcherMixin",
+		"EntityMixin",
+		"EnderDragonRendererMixin",
+		"MultiPlayerGameModeMixin",
+		"GuiMixin",
+		"KeyMappingAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
