@@ -14,7 +14,7 @@ Everything else works like in PatPat 1.3.3: sneak and right-click with an empty 
 
 1. One of you hosts the [gateway](https://github.com/Spebelgenenst/patpat-gateway-server).
 2. Everybody **replaces** the original PatPat mod with the jar of this fork. Both use the mod id `patpat`, so they can't be
-   installed together. Get the jar from the artifacts of the *Build* workflow on GitHub, or build it yourself.
+   installed together. Get the jar from the [releases](https://github.com/Spebelgenenst/patpat-gateway/releases).
 3. Everybody runs the command which the gateway prints when it starts:
 
    ```

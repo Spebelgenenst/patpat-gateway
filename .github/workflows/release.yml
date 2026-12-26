@@ -1,0 +1,40 @@
+# Builds the jars and attaches them to a release
+name: Release
+on:
+  release:
+    types: [published]
+  # For releases which already exist
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release, for example v1.3.3
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+
+  upload:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: jars
+          merge-multiple: true
+      - name: Check that the tag matches the version of the mod
+        run: |
+          ls jars
+          test "$(find jars -name "PatPat-Gateway-${TAG#v}+*.jar" | wc -l)" = 6
+      - run: gh release upload "$TAG" jars/*.jar --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
