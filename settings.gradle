@@ -1,4 +1,6 @@
 pluginManagement {
+	// The small repositories are asked only for what they host. They stop responding if every build asks them for
+	// hundreds of artifacts which they don't have.
 	repositories {
 		mavenCentral()
 		gradlePluginPortal()
@@ -10,18 +12,22 @@ pluginManagement {
 		maven {
 			name "Kiku Snapshots"
 			url "https://maven.kikugie.dev/snapshots"
+			content { includeGroupAndSubgroups "dev.kikugie" }
 		}
 		maven {
 			name "Kiku Releases"
 			url "https://maven.kikugie.dev/releases"
+			content { includeGroupAndSubgroups "dev.kikugie" }
 		}
 		maven {
 			name "Mossy Projects Releases"
 			url "https://maven.lopymine.net/releases"
+			content { includeGroupAndSubgroups "net.lopymine" }
 		}
 		maven {
 			name "Mossy Projects Snapshots"
 			url "https://maven.lopymine.net/snapshots"
+			content { includeGroupAndSubgroups "net.lopymine" }
 		}
 		maven {
 			name "NeoForge Releases"

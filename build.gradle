@@ -40,6 +40,13 @@ repositories {
 		name = "Sinytra"
 		url = "https://maven.su5ed.dev/releases"
 	}
+
+	// Added by the mossy plugin in front of most others, see settings.gradle
+	withType(MavenArtifactRepository).configureEach { repository ->
+		if (repository.url.host == "maven.kikugie.dev") {
+			repository.content { includeGroupAndSubgroups "dev.kikugie" }
+		}
+	}
 }
 
 dependencies {
